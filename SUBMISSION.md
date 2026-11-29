@@ -135,3 +135,5 @@ TODO (Mike)
 ## 4. Video
 
 TODO (Mike): link to the screen recording.
+
+The screen is a real terminal recording of `make fight`, `team.yml` and the fight card, made with vhs. The fight segment is sped up and says so on screen. The narration is a local text to speech voice (kokoro, served by Lemonade on this machine), not a recording of my own voice.
