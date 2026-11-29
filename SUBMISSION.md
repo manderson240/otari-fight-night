@@ -122,15 +122,21 @@ What lost: splitting the job into one locked stage per column (a single-voter `v
 
 **Where did setup or the fight slow you down or break?**
 
-TODO (Mike)
+Two things cost me the most time. The first was the CPU. My system Ollama ran on the CPU, and every stock request died at exactly 120.1 seconds, which is the referee's 120 second timeout. The card counted them as failed requests, but nothing said Ollama was on the CPU. I fixed it by running a second Ollama on the iGPU (`OLLAMA_VULKAN=1`), bound to the docker bridge so the gateway container could reach it through `host.docker.internal`.
+
+The second was noise. Stock is not deterministic on a fixed seed, because the referee samples at temperature 0.1. Seed 275659 gave stock 43.5%, 52.2% and 51.1% on three runs, so one run carries about 9 points of noise. I had to rerun before I trusted any change.
+
+Smaller ones: port 8000 was already taken on my machine. The fix is documented, but `make fight` does not check the port first. And the way the referee merges a batch reply took me a while to find. Every copy of an id in a batch gets the first answer for that id, so a prompt that says "drop the second copy" can never work inside one batch. That is why my team has a separate dedupe stage. It would help to say this in the team docs.
 
 **What did you look for in Otari (dashboard, logs, config) and not find?**
 
-TODO (Mike)
+Which device served each request. The card says "GPU: none detected" even though the iGPU served every request, and I only knew because I had started that Ollama myself with Vulkan turned on.
+
+Per-request latency next to the failed requests. With it, a timeout would look different from a slow model at a glance.
 
 **Would you put Otari in front of your own local models after this? Why or why not?**
 
-TODO (Mike)
+Yes, for local models I want to measure. The local-only rule was enforced and visible per request, the gateway's usage numbers matched the referee's counts, and cost showed $0.00, so I could trust what it reported. What would make it an easy yes is showing which device served each request, because on a machine with a CPU, an iGPU and an NPU that is the first thing I check.
 
 ## 4. Video
 
