@@ -2,7 +2,7 @@
 
 ## 1. Fight card
 
-The card below is the scored config (`PRESET=medium`, `ROWS=50`, seed 275659). Every team request was served locally, there were no failed requests, the stock sha256 is the official `13571dac3037`, and the answer-key check is clean.
+The card below is the scored config (`PRESET=medium`, `ROWS=50`, seed 275659). Every team request was served locally, there were no failed requests, the stock sha256 is the official `13571dac3037`, and the answer-key check is clean. The `fight-card.md` in the repo root is a later run of the same `team.yml` on 2026-11-29, which scored +44.5 points (89.1% vs 44.6%). The gap between the two runs is the run to run spread of the local models.
 
 A second seed holds. An earlier run of the same two stages scored 98.9% against stock at 68.9% (+30.0 points). That run was on a seed I did not choose. The only change since then is a shorter reply format for the dedupe stage, described below.
 
