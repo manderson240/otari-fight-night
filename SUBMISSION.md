@@ -140,6 +140,6 @@ Yes, for local models I want to measure. The local-only rule was enforced and vi
 
 ## 4. Video
 
-[Demo video, 2 minutes 22 seconds](https://github.com/manderson240/otari-fight-night/releases/download/demo-video/otari-demo.mp4) (also on the [release page](https://github.com/manderson240/otari-fight-night/releases/tag/demo-video), and in this repo as `docs/otari-demo.mp4`).
+[Demo video, 2 minutes 3 seconds](https://github.com/manderson240/otari-fight-night/blob/main/docs/otari-demo.mp4) (the file is `docs/otari-demo.mp4` in this repo).
 
-The screen is a real terminal recording of `make fight`, `team.yml` and the fight card, made with vhs. The fight segment is sped up and says so on screen. The narration is a local text to speech voice (kokoro, served by Lemonade on this machine), not a recording of my own voice.
+The screen is a real terminal recording of `make fight`, `team.yml` and the fight card, made with vhs. The narration is my own voice. The fight is cut so each sentence lands on the screen it describes: the stock run is sped up 13x and the clean stage 6.3x, and the screen says so. The dedupe stage plays in real time, and the terminal holds still where I talk longer than the clip.
